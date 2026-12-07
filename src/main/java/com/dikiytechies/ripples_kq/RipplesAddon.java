@@ -1,5 +1,6 @@
 package com.dikiytechies.ripples_kq;
 
+import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.init.power.AddonStands;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
@@ -14,5 +15,6 @@ public class RipplesAddon {
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         AddonStands.STANDS.register(modEventBus);
+        AddonStandEffects.STAND_EFFECTS.register(modEventBus);
     }
 }
