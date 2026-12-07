@@ -1,14 +1,12 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.effect;
 
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
-import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Explosion;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -32,16 +30,20 @@ public class BombEffect extends StandEffectInstance {
     protected void stop() {}
 
     public void explode() {
-        if (this.getTarget() instanceof Entity entity && !entity.level().isClientSide()) {
+        if (this.getTarget() instanceof Entity entity) {
             Vec3 pos = entity.position();
-            Explosion explosion = level.explode(entity, pos.x, pos.y + entity.getBbHeight() / 2, pos.z, 3.0f, Level.ExplosionInteraction.NONE);
+            StandEntity stand = userPower.getSummonedStandEntity();
 
-            float multiplier = 1.0f;
-            if (entity instanceof LivingEntity living && (StandPower.get(living) != null || PlayerPower.get(living) != null))
-                multiplier /= 2;
+            Explosion explosion = new DetonateBombAbility.
+                    BombExplosion(level, stand, level.damageSources().explosion(stand, entity), pos.x, pos.y + entity.getBbHeight() / 2, pos.z,
+                    5.0f, false, Explosion.BlockInteraction.KEEP);
 
-            entity.hurt(explosion.damageSource, explosion.damageCalculator.getEntityDamageAmount(explosion, entity) * multiplier);
-            this.remove();
+            if (!entity.level().isClientSide()) {
+                explosion.explode();
+                this.remove();
+            }
+
+            explosion.finalizeExplosion(true);
         }
     }
 }

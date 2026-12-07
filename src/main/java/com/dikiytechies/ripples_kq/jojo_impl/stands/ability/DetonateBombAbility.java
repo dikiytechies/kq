@@ -1,16 +1,25 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
+import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
+import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 public class DetonateBombAbility extends StandEntityAbility {
     public DetonateBombAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -38,6 +47,34 @@ public class DetonateBombAbility extends StandEntityAbility {
                 BombEffect effect = power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().orElse(null);
                 if (effect != null) effect.explode();
             }
+        }
+    }
+
+    public static class BombExplosion extends CustomExplosion {
+        public BombExplosion(Level level, @Nullable Entity source, @Nullable DamageSource damageSource, double x, double y, double z, float radius, boolean fire, BlockInteraction blockInteraction) {
+            super(level, source, damageSource, x, y, z, radius, fire, blockInteraction);
+        }
+
+        public BombExplosion(Level level, double pToBlowX, double pToBlowY, double pToBlowZ, float pRadius) {
+            super(level, pToBlowX, pToBlowY, pToBlowZ, pRadius);
+        }
+
+        @Override
+        public float getEntityDamageAmount(Entity entity, double impact) {
+            float multiplier = 1.0f;
+            if (entity instanceof LivingEntity living && (StandPower.get(living) != null || PlayerPower.get(living) != null))
+                multiplier /= 2;
+            return (float) Math.pow(super.getEntityDamageAmount(entity, impact), 1 / 1.4f) * multiplier;
+        }
+
+        @Override
+        public float getKnockbackMultiplier(Entity entity) {
+            return 0.3f;
+        }
+
+        @Override
+        public ResourceLocation getExplosionType() {
+            return AddonCustomExplosions.KQ_BOMB;
         }
     }
 }
