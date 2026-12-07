@@ -1,5 +1,6 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands;
 
+import com.dikiytechies.ripples_kq.powersystem.standpower.killer_queen.type.KillerQueenPowerType;
 import com.github.standobyte.jojo.init.power.ModStandAbilities;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
@@ -8,12 +9,11 @@ import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
-import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import net.minecraft.resources.ResourceLocation;
 
 public class StandInitKQ {
-    public static EntityStandType create(ResourceLocation id) {
-        return new EntityStandType(
+    public static KillerQueenPowerType create(ResourceLocation id) {
+        return new KillerQueenPowerType(
                 new StandStats(
                         16,
                         13,
@@ -23,6 +23,7 @@ public class StandInitKQ {
 
                 new MovesetBuilder()
                         .addHumanoidStandStuff()
+                        .addItemUsage()
                         .addAbility("punch", ModStandAbilities.PUNCH,
                                 punch -> {
                                     punch.setDefaultPhaseLength(ActionPhase.WINDUP, 10);
