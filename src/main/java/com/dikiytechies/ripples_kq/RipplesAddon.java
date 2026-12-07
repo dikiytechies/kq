@@ -1,15 +1,18 @@
 package com.dikiytechies.ripples_kq;
 
+import com.dikiytechies.ripples_kq.init.power.AddonStands;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 
-@Mod(RipplesAddon.MODID)
+@Mod(RipplesAddon.MOD_ID)
 public class RipplesAddon {
-    public static final String MODID = "ripples_kq";
+    public static final String MOD_ID = "ripples_kq";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {}
+    public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
+        AddonStands.STANDS.register(modEventBus);
+    }
 }
