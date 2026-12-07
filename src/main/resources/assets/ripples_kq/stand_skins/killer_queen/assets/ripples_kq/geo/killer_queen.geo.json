@@ -18,7 +18,7 @@
 				{
 					"name": "body_rot",
 					"parent": "stand_pos",
-					"pivot": [0, 0, 0]
+					"pivot": [0, 24, 0]
 				},
 				{
 					"name": "body",
@@ -33,7 +33,7 @@
 				{
 					"name": "torso_lower",
 					"parent": "torso",
-					"pivot": [0, 14, 0],
+					"pivot": [0, 12, 0],
 					"cubes": [
 						{"origin": [-4, 12, -2], "size": [8, 3, 4], "uv": [24, 27]},
 						{"origin": [-4, 13.5, -2], "size": [4, 1, 4], "inflate": 0.2, "pivot": [0, 14.05, 0], "rotation": [0, 0, 7.5], "uv": [44, 21]},
@@ -59,13 +59,13 @@
 					"pivot": [0, 18, 0]
 				},
 				{
-					"name": "head_rot",
+					"name": "head",
 					"parent": "torso_bend",
 					"pivot": [0, 24, 0]
 				},
 				{
-					"name": "head",
-					"parent": "head_rot",
+					"name": "head_rot",
+					"parent": "head",
 					"pivot": [0, 24, 0],
 					"cubes": [
 						{"origin": [-4, 24, -4], "size": [8, 8, 8], "uv": [0, 0]},
@@ -75,7 +75,7 @@
 				},
 				{
 					"name": "Pupils",
-					"parent": "head",
+					"parent": "head_rot",
 					"pivot": [0, 28, -3.75]
 				},
 				{
@@ -105,7 +105,7 @@
 				{
 					"name": "right_arm_xrot",
 					"parent": "torso_bend",
-					"pivot": [-4, 22, 0]
+					"pivot": [-6, 22, 0]
 				},
 				{
 					"name": "right_arm",
@@ -149,7 +149,7 @@
 				{
 					"name": "left_arm_xrot",
 					"parent": "torso_bend",
-					"pivot": [4, 22, 0]
+					"pivot": [6, 22, 0]
 				},
 				{
 					"name": "left_arm",
@@ -193,7 +193,7 @@
 				{
 					"name": "right_leg_xrot",
 					"parent": "body",
-					"pivot": [0, 12, 0]
+					"pivot": [-2, 12, 0]
 				},
 				{
 					"name": "right_leg",
@@ -237,7 +237,7 @@
 				{
 					"name": "left_leg_xrot",
 					"parent": "body",
-					"pivot": [0, 12, 0]
+					"pivot": [2, 12, 0]
 				},
 				{
 					"name": "left_leg",
