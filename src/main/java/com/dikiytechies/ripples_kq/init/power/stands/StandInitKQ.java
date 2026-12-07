@@ -1,4 +1,4 @@
-package com.dikiytechies.ripples_kq.jojo_impl.stands;
+package com.dikiytechies.ripples_kq.init.power.stands;
 
 import com.dikiytechies.ripples_kq.powersystem.standpower.killer_queen.type.KillerQueenPowerType;
 import com.github.standobyte.jojo.init.power.ModStandAbilities;
