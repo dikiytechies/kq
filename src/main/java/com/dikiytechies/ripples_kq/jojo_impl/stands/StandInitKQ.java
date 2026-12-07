@@ -5,6 +5,7 @@ import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
@@ -22,9 +23,14 @@ public class StandInitKQ {
 
                 new MovesetBuilder()
                         .addHumanoidStandStuff()
-                        .addAbility("punch", ModStandAbilities.PUNCH)
+                        .addAbility("punch", ModStandAbilities.PUNCH,
+                                punch -> {
+                                    punch.setDefaultPhaseLength(ActionPhase.WINDUP, 10);
+                                    punch.setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
+                                })
                         .addAbility("punch2", ModStandAbilities.PUNCH)
-                        .addAbility("punch3", ModStandAbilities.PUNCH)
+                        .addAbility("punch3", ModStandAbilities.PUNCH,
+                                punch -> punch.setDefaultPhaseLength(ActionPhase.RECOVERY, 15))
                         .addAbility("barrage", ModStandAbilities.BARRAGE)
                         .addAbility("heavy_punch", ModStandAbilities.HEAVY_PUNCH)
                         .addAbility("finisher", ModStandAbilities.HEAVY_PUNCH, Ability::initIsFinisher)
