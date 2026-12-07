@@ -1,5 +1,6 @@
 package com.dikiytechies.ripples_kq;
 
+import com.dikiytechies.ripples_kq.init.power.AddonStandAbilities;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.init.power.AddonStands;
 import com.mojang.logging.LogUtils;
@@ -14,6 +15,7 @@ public class RipplesAddon {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
+        AddonStandAbilities.ABILITIES.register(modEventBus);
         AddonStands.STANDS.register(modEventBus);
         AddonStandEffects.STAND_EFFECTS.register(modEventBus);
     }

@@ -9,6 +9,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class BombEffect extends StandEffectInstance {
+    // todo find a way to give effects to Entity.class
+
     public BombEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
         this.needsTarget = true;
@@ -32,7 +34,7 @@ public class BombEffect extends StandEffectInstance {
     protected void stop() {
 
     }
-
+    // fixme doesn't damage the owner
     public void explode() {
         if (this.getTarget() instanceof Entity entity && !entity.level().isClientSide()) {
             Vec3 pos = entity.position();

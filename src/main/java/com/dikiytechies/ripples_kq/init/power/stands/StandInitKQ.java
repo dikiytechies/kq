@@ -1,5 +1,6 @@
 package com.dikiytechies.ripples_kq.init.power.stands;
 
+import com.dikiytechies.ripples_kq.init.power.AddonStandAbilities;
 import com.dikiytechies.ripples_kq.powersystem.standpower.killer_queen.type.KillerQueenPowerType;
 import com.github.standobyte.jojo.init.power.ModStandAbilities;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -10,6 +11,9 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import net.minecraft.resources.ResourceLocation;
+
+import static com.github.standobyte.jojo.init.power.ModStands.SWITCH_SPECIAL;
+import static com.github.standobyte.jojo.init.power.ModStands.USE_SPECIAL;
 
 public class StandInitKQ {
     public static KillerQueenPowerType create(ResourceLocation id) {
@@ -40,6 +44,8 @@ public class StandInitKQ {
                         .addAbility("guard", ModStandAbilities.GUARD)
                         .addAbility("grab", ModStandAbilities.GRAB)
 
+                        .addAbility("detonate_bomb", AddonStandAbilities.DETONATE_BOMB)
+
                         .makeControlScheme("hotbar")
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
@@ -47,6 +53,9 @@ public class StandInitKQ {
                         .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
                         .bind("guard", InputMethod.CLICK, InputKey.MMB)
                         .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+
+                        .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
+                        .addToHotbar("detonate_bomb", 0, InputMethod.CLICK)
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.startingAbility("punch"))
