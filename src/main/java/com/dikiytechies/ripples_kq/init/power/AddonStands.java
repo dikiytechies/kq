@@ -16,17 +16,4 @@ public class AddonStands {
     public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, RipplesAddon.MOD_ID);
 
     public static final DeferredHolder<StandType, KillerQueenPowerType> KILLER_QUEEN = STANDS.register("killer_queen", StandInitKQ::create);
-
-    static {
-        StandStatsRenderer.overrideCosmeticStats(KILLER_QUEEN.getId(), new StandStatsRenderer.CosmeticStandStats() {
-            @Override
-            public float statConvertedValue(StandStatsRenderer.HexagonStandStat stat, @Nullable StandPower standData, StandStats stats, float statLeveling) {
-                float adder = 0.0f;
-                if (stat == StandStatsRenderer.HexagonStandStat.RANGE) {
-                    adder = 0.6f;
-                }
-                return super.statConvertedValue(stat, standData, stats, statLeveling) + adder;
-            }
-        });
-    }
 }
