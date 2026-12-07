@@ -19,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class DetonateBombAbility extends StandEntityAbility {
@@ -65,6 +66,16 @@ public class DetonateBombAbility extends StandEntityAbility {
             if (entity instanceof LivingEntity living && (StandPower.get(living) != null || PlayerPower.get(living) != null))
                 multiplier /= 2;
             return (float) Math.pow(super.getEntityDamageAmount(entity, impact), 1 / 1.4f) * multiplier;
+        }
+
+        @Override
+        protected void hurtEntity(Entity entity, float damage, Vec3 knockbackVec) {
+            super.hurtEntity(entity, damage, knockbackVec);
+            if (entity instanceof LivingEntity livingEntity && !livingEntity.isAlive()) {
+                // todo particle shader
+                // todo mobs & player drops config
+                livingEntity.remove(Entity.RemovalReason.KILLED);
+            }
         }
 
         @Override
