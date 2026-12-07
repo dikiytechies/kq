@@ -9,12 +9,13 @@ public class StandInitKQ {
     public static EntityStandType create(ResourceLocation id) {
         return new EntityStandType(
                 new StandStats(
-                        10,
-                        10,
-                        10, 10,
-                        10,
-                        10),
+                        16,
+                        13,
+                        2, 2,
+                        13,
+                        12),
                 new MovesetBuilder(), id)
+                .discTooltipWIP()
                 .init(stand -> stand.discCategoryPriority = 10);
     }
 }
