@@ -1,4 +1,6 @@
 {
   "stand.ripples_kq.killer_queen": "Killer Queen",
-  "stand.ripples_kq.killer_queen.desc": "Killer Queen Desc"
+  "stand.ripples_kq.killer_queen.desc": "Killer Queen Desc",
+
+  "ripples_kq.config.title": "Killer Queen"
 }
