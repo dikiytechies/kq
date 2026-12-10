@@ -46,8 +46,7 @@ public class DetonateBombAbility extends StandEntityAbility {
                 StandPower power = stand.getUserPower();
                 if (power == null) return;
 
-                BombEffect effect = power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().orElse(null);
-                if (effect != null) effect.explode();
+                power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().ifPresent(BombEffect::explode);
             }
         }
     }

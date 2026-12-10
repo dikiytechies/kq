@@ -25,7 +25,12 @@ public class BombEffect extends StandEffectInstance {
     protected void start() {}
 
     @Override
-    protected void tick() {}
+    protected void tick() {
+        if (userPower == null || getTarget() == null) {
+            this.remove();
+            return;
+        }
+    }
 
     @Override
     protected void stop() {}
@@ -37,9 +42,9 @@ public class BombEffect extends StandEffectInstance {
     }
 
     public void explode() {
-        if (this.getTarget() instanceof Entity entity) {
+        if (this.getTarget() instanceof Entity entity && this.userPower != null) {
             Vec3 pos = entity.position();
-            StandEntity stand = userPower.getSummonedStandEntity();
+            StandEntity stand = this.userPower.getSummonedStandEntity();
 
             Explosion explosion = new DetonateBombAbility.
                     BombExplosion(level, stand, level.damageSources().explosion(stand, entity), pos.x, pos.y + entity.getBbHeight() / 2, pos.z,
