@@ -18,7 +18,7 @@ public class KillerQueenUtil {
         pos.add(0.0, entity.getBbHeight() / 2, 0.0);
         if (!entity.level().isClientSide()) {
             ((ServerLevel) entity.level()).sendParticles(ParticleTypes.SMOKE,
-                    pos.x, pos.y, pos.z, (int) entity.getBoundingBox().getSize() * 30,
+                    pos.x, pos.y, pos.z, 10 + (int) entity.getBoundingBox().getSize() * 30,
                     entity.getBoundingBox().getXsize() / 2, entity.getBoundingBox().getYsize() / 2, entity.getBoundingBox().getZsize() / 2, 0.0);
         }
     }

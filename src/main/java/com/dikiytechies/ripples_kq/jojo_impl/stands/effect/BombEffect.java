@@ -50,10 +50,9 @@ public class BombEffect extends StandEffectInstance {
                 Vec3 pos = entity.position();
                 StandEntity stand = this.userPower.getSummonedStandEntity();
 
-                pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
                 BombExplosion explosion = new BombExplosion(level, null, level.damageSources().explosion(stand, entity), pos.x, pos.y, pos.z,
                         5.0f, false, Explosion.BlockInteraction.KEEP);
-
+                pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
                 PacketDistributor.sendToPlayersTrackingEntity(entity, new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null)); // the fuck knockback is not calculated if wa already have explosion in args
                 explosion.explode();
                 this.remove();
