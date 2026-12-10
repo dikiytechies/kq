@@ -2,6 +2,7 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
 import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -72,9 +73,10 @@ public class DetonateBombAbility extends StandEntityAbility {
         protected void hurtEntity(Entity entity, float damage, Vec3 knockbackVec) {
             super.hurtEntity(entity, damage, knockbackVec);
             if (entity instanceof LivingEntity livingEntity && !livingEntity.isAlive()) {
-                // todo particle shader
                 // todo mobs & player drops config
+                // todo particles shader (?)
                 livingEntity.remove(Entity.RemovalReason.KILLED);
+                KillerQueenUtil.addSmokeParticles(entity, knockbackVec);
             }
         }
 
