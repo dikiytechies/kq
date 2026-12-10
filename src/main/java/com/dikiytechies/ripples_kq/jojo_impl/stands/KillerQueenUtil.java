@@ -13,13 +13,13 @@ public class KillerQueenUtil {
         power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).forEach(StandEffectInstance::remove);
     }
 
-    public static void addSmokeParticles(Entity entity, Vec3 moveVec) {
+    public static void addSmokeParticles(Entity entity) {
         Vec3 pos = entity.position();
-        // todo move it to client & do cubes mapping
+        pos.add(0.0, entity.getBbHeight() / 2, 0.0);
         if (!entity.level().isClientSide()) {
             ((ServerLevel) entity.level()).sendParticles(ParticleTypes.SMOKE,
-                    pos.x, pos.y, pos.z, (int) entity.getBoundingBox().getSize() * 100,
-                    entity.getBoundingBox().getXsize() / 2, entity.getBoundingBox().getYsize() / 2, entity.getBoundingBox().getZsize() / 2, 0.1);
+                    pos.x, pos.y, pos.z, (int) entity.getBoundingBox().getSize() * 30,
+                    entity.getBoundingBox().getXsize() / 2, entity.getBoundingBox().getYsize() / 2, entity.getBoundingBox().getZsize() / 2, 0.0);
         }
     }
 }

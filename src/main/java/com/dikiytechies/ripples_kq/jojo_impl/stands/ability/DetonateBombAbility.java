@@ -74,9 +74,8 @@ public class DetonateBombAbility extends StandEntityAbility {
             super.hurtEntity(entity, damage, knockbackVec);
             if (entity instanceof LivingEntity livingEntity && !livingEntity.isAlive()) {
                 // todo mobs & player drops config
-                // todo particles shader (?)
                 livingEntity.remove(Entity.RemovalReason.KILLED);
-                KillerQueenUtil.addSmokeParticles(entity, knockbackVec);
+                KillerQueenUtil.addSmokeParticles(entity);
             }
         }
 

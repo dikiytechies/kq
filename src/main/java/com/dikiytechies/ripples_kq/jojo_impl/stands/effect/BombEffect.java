@@ -45,12 +45,11 @@ public class BombEffect extends StandEffectInstance {
                     BombExplosion(level, stand, level.damageSources().explosion(stand, entity), pos.x, pos.y + entity.getBbHeight() / 2, pos.z,
                     5.0f, false, Explosion.BlockInteraction.KEEP);
 
-            if (!entity.level().isClientSide()) {
-                explosion.explode();
-                this.remove();
-            }
-
+            explosion.explode();
             explosion.finalizeExplosion(true);
+
+            if (!entity.level().isClientSide())
+                this.remove();
         }
     }
 }
