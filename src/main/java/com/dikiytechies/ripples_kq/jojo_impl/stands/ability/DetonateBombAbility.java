@@ -35,6 +35,11 @@ public class DetonateBombAbility extends StandEntityAbility {
     public static ConfigInt DETONATE_HIT_COOLDOWN;
     @AbilityConfigField
     public static ConfigBool DESTROY_ITEMS;
+//    // todo gray-out buttons when drops already disabled
+//    @AbilityConfigField
+//    public static ConfigBool DISABLE_ENTITY_DROPS;
+//    @AbilityConfigField
+//    public static ConfigBool DISABLE_PLAYER_DROPS;
 
     public DetonateBombAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DetonateBomb::new);
@@ -42,6 +47,8 @@ public class DetonateBombAbility extends StandEntityAbility {
 
         DETONATE_HIT_COOLDOWN = new ConfigInt(40).initNonNegative();
         DESTROY_ITEMS = new ConfigBool(false);
+//        DISABLE_ENTITY_DROPS = new ConfigBool(false);
+//        DISABLE_PLAYER_DROPS = new ConfigBool(false);
     }
 
     @Override
@@ -93,7 +100,6 @@ public class DetonateBombAbility extends StandEntityAbility {
 
             super.hurtEntity(entity, damage, knockbackVec);
             if (entity instanceof LivingEntity livingEntity && !livingEntity.isAlive()) {
-                // todo mobs & player drops config
                 KillerQueenUtil.addSmokeAndKill(livingEntity);
             }
         }

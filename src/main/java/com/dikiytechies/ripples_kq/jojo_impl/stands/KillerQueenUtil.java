@@ -85,8 +85,19 @@ public class KillerQueenUtil {
 
     public static void addSmokeAndKill(Entity entity) {
         entity.remove(Entity.RemovalReason.KILLED);
-
+        optionallyClearLoot(entity);
         KillerQueenUtil.addSmokeParticles(entity);
+    }
+
+    private static void optionallyClearLoot(Entity entity) {
+        // todo mob drops (don't forget about EquipmentUsers interface)
+//        if (DetonateBombAbility.DISABLE_ENTITY_DROPS.get())
+//            entity.captureDrops(null);
+//        if (entity instanceof Player player &&
+//                !entity.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY) &&
+//                DetonateBombAbility.DISABLE_PLAYER_DROPS.get()) {
+//            player.getInventory().clearContent();
+//        }
     }
 
     public static void explode(@NotNull Entity entity, @Nullable StandPower power) {

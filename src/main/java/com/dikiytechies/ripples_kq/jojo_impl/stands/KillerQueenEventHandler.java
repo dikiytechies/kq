@@ -41,7 +41,7 @@ public class KillerQueenEventHandler {
             power.getMoveset().abilities.forEach((id, ability) -> {
                 if (ability instanceof DetonateBombAbility)
                     AbilityCooldownTracker.setCooldown(living, ability.abilityId,
-                            Math.max(AbilityCooldownTracker.get(living).getCooldownTimer(ability.abilityId),
+                            Math.max(AbilityCooldownTracker.getOrCreate(living).getCooldownTimer(ability.abilityId),
                                     DetonateBombAbility.DETONATE_HIT_COOLDOWN.get()));
             });
         }

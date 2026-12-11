@@ -8,6 +8,10 @@
   "ripples_kq.config.detonate_bomb#DETONATE_HIT_COOLDOWN.tooltip": "Cooldown (in ticks) that would be added after user being hit.",
   "ripples_kq.config.detonate_bomb#DESTROY_ITEMS": "Destroy items",
   "ripples_kq.config.detonate_bomb#DESTROY_ITEMS.tooltip": "Rather explosion would destroy items.",
+  "ripples_kq.config.detonate_bomb#DISABLE_ENTITY_DROPS": "Disable entity drops",
+  "ripples_kq.config.detonate_bomb#DISABLE_ENTITY_DROPS.tooltip": "Rather killing entity with explosion would destroy its drops.",
+  "ripples_kq.config.detonate_bomb#DISABLE_PLAYER_DROPS": "Disable player drops",
+  "ripples_kq.config.detonate_bomb#DISABLE_PLAYER_DROPS.tooltip": "Rather killing player with explosion would clear their inventory before death.\n(Not applied on keepInventory = true)",
 
   "ripples_kq.config.plant_item_bomb#DESTROY_BOMB_ITEM": "Destroy bomb item",
   "ripples_kq.config.plant_item_bomb#DESTROY_BOMB_ITEM.tooltip": "Rather detonation would destroy explosion source item.",

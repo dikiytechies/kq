@@ -38,20 +38,21 @@ public class RipplesAddon {
 
     @SubscribeEvent
     private void registerConfig(RegisterRotpConfigEvent event) {
-        switch (event.environment) {
-            case CLIENT -> {
-                config = event.registerConfig(AddonConfig.ID,
-                        AddonConfig.Client::new,
-                        AddonConfig.ClientBroadcast::new,
-                        AddonConfig.Common::new);
-            }
-            case DEDICATED_SERVER -> {
-                config = event.registerConfig(AddonConfig.ID,
-                        null,
-                        AddonConfig.ClientBroadcast::new,
-                        AddonConfig.Common::new);
-            }
-        }
+        // not needed
+//        switch (event.environment) {
+//            case CLIENT -> {
+//                config = event.registerConfig(AddonConfig.ID,
+//                        AddonConfig.Client::new,
+//                        AddonConfig.ClientBroadcast::new,
+//                        AddonConfig.Common::new);
+//            }
+//            case DEDICATED_SERVER -> {
+//                config = event.registerConfig(AddonConfig.ID,
+//                        null,
+//                        AddonConfig.ClientBroadcast::new,
+//                        AddonConfig.Common::new);
+//            }
+//        }
 
         AddonStands.addStandConfigs(event);
     }
