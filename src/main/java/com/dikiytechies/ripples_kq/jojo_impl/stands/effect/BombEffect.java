@@ -1,18 +1,12 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.effect;
 
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
-import com.github.standobyte.jojo.customobjects.explosion.CustomExplosionPacket;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
-import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
-
-import static com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility.BombExplosion;
 
 public class BombEffect extends StandEffectInstance {
     public BombEffect(@NotNull EntityCustomEffectType<?> effectType) {
@@ -45,16 +39,9 @@ public class BombEffect extends StandEffectInstance {
     }
 
     public void explode() {
-        if (this.getTarget() instanceof Entity entity && this.userPower != null) {
+        if (this.getTarget() instanceof Entity entity) {
             if (!entity.level().isClientSide()) {
-                Vec3 pos = entity.position();
-                StandEntity stand = this.userPower.getSummonedStandEntity();
-
-                BombExplosion explosion = new BombExplosion(level, null, level.damageSources().explosion(stand, entity), pos.x, pos.y, pos.z,
-                        5.0f, false, Explosion.BlockInteraction.KEEP);
-                pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
-                PacketDistributor.sendToPlayersTrackingEntity(entity, new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null)); // the fuck knockback is not calculated if wa already have explosion in args
-                explosion.explode();
+                KillerQueenUtil.explode(entity, userPower);
                 this.remove();
             }
         }

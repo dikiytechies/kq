@@ -1,5 +1,6 @@
 package com.dikiytechies.ripples_kq;
 
+import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandAbilities;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.init.power.AddonStands;
@@ -12,14 +13,20 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 
+import java.util.UUID;
+
 @Mod(RipplesAddon.MOD_ID)
 public class RipplesAddon {
     public static final String MOD_ID = "ripples_kq";
     public static final Logger LOGGER = LogUtils.getLogger();
+    public static final UUID DEFAULT_UUID = UUID.fromString("55579ffa-a908-43c9-89e5-d6bbc4d2b472");
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
 
+        // vanilla
+        AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
+        // stands
         AddonStandAbilities.ABILITIES.register(modEventBus);
         AddonStands.STANDS.register(modEventBus);
         AddonStandEffects.STAND_EFFECTS.register(modEventBus);

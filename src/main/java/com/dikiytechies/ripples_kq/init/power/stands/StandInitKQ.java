@@ -46,6 +46,8 @@ public class StandInitKQ {
 
                         .addAbility("detonate_bomb", AddonStandAbilities.DETONATE_BOMB)
 
+                        .addAbility("plant_item_bomb", AddonStandAbilities.PLANT_ITEM_BOMB)
+
                         .makeControlScheme("hotbar")
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
@@ -54,6 +56,8 @@ public class StandInitKQ {
                         .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
                         .bind("guard", InputMethod.CLICK, InputKey.MMB)
                         .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+
+                        .bind("plant_item_bomb", InputMethod.CLICK, InputKey.I)
 
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
                         .addToHotbar("detonate_bomb", 0, InputMethod.CLICK) // not going to replace it. Having this here causes low latency

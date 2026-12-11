@@ -1,9 +1,7 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
 import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
-import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
-import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -34,8 +32,7 @@ public class DetonateBombAbility extends StandEntityAbility {
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
-        if (context instanceof StandPower power &&
-                power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().isEmpty()) {
+        if (context instanceof StandPower power && !KillerQueenUtil.hasBombs(power)) {
             return ConditionCheck.NEGATIVE;
         }
         return super.checkSpecificConditions(context);
@@ -50,7 +47,7 @@ public class DetonateBombAbility extends StandEntityAbility {
                 StandPower power = stand.getUserPower();
                 if (power == null) return;
 
-                power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().ifPresent(BombEffect::explode);
+                KillerQueenUtil.findAndExplode(power);
             }
         }
     }

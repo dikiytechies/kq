@@ -1,16 +1,68 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands;
 
+import com.dikiytechies.ripples_kq.RipplesAddon;
+import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
+import com.github.standobyte.jojo.customobjects.explosion.CustomExplosionPacket;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.NotNull;
+
+import javax.annotation.Nullable;
+import java.util.UUID;
 
 public class KillerQueenUtil {
-    public static void removeBombs(StandPower power) {
+    public static void findAndExplode(@NotNull StandPower power) {
+        if (!hasBombs(power)) return;
+
+        power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().ifPresent(BombEffect::explode);
+        if (power.getUser() instanceof ServerPlayer player) {
+            UUID trackerId = player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get());
+            ItemTracking trackingSystem = ItemTracking.getItemTracking(player.level());
+            trackingSystem.values().forEach(tracker -> {
+                if ("kq_bomb".equals(tracker.context)) {
+                    Entity entity = tracker.getAtEntity(player.level());
+                    if (entity == null) return;
+                    explode(entity, power);
+                }
+            });
+            trackingSystem.stopTracking(trackerId, (ServerLevel) player.level());
+            player.setData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get(), RipplesAddon.DEFAULT_UUID);
+        }
+    }
+
+    public static boolean hasBombs(@NotNull StandPower power) {
+        if (power.getUser() instanceof Player player) {
+            return power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().isPresent() ||
+                    player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get()) != RipplesAddon.DEFAULT_UUID;
+        }
+        return false;
+    }
+
+    public static void removeBombs(@NotNull StandPower power) {
+        if (!hasBombs(power)) return;
+
         power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).forEach(StandEffectInstance::remove);
+        if (power.getUser() instanceof ServerPlayer player) {
+            UUID data = player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get());
+            if (data == null) return;
+
+            ItemTracking trackingSystem = ItemTracking.getItemTracking(player.level());
+
+            trackingSystem.stopTracking(data, (ServerLevel) player.level());
+        }
     }
 
     public static void addSmokeParticles(Entity entity) {
@@ -20,6 +72,21 @@ public class KillerQueenUtil {
             ((ServerLevel) entity.level()).sendParticles(ParticleTypes.SMOKE,
                     pos.x, pos.y, pos.z, 10 + (int) entity.getBoundingBox().getSize() * 30,
                     entity.getBoundingBox().getXsize() / 2, entity.getBoundingBox().getYsize() / 2, entity.getBoundingBox().getZsize() / 2, 0.0);
+        }
+    }
+
+    public static void explode(@NotNull Entity entity, @Nullable StandPower power) {
+        if (power != null) {
+            if (!entity.level().isClientSide()) {
+                Vec3 pos = entity.position();
+                StandEntity stand = power.getSummonedStandEntity();
+
+                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), null, entity.level().damageSources().explosion(stand, entity), pos.x, pos.y, pos.z,
+                        5.0f, false, Explosion.BlockInteraction.KEEP);
+                pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
+                PacketDistributor.sendToPlayersTrackingEntity(entity, new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null)); // the fuck knockback is not calculated if wa already have explosion in args
+                explosion.explode();
+            }
         }
     }
 }
