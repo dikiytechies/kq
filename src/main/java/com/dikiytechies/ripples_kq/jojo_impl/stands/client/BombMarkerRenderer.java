@@ -39,7 +39,7 @@ public class BombMarkerRenderer extends MarkerRenderer {
 
         if (mc.player == null || mc.level == null) return;
         UUID trackerId = mc.player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get());
-        if (trackerId != RipplesAddon.DEFAULT_UUID) {
+        if (!trackerId.equals(RipplesAddon.DEFAULT_UUID)) {
             ItemTracking trackingSystem = ItemTracking.getItemTracking(mc.level);
             trackingSystem.values().forEach(tracker -> {
                 if ("kq_bomb".equals(tracker.context)) {

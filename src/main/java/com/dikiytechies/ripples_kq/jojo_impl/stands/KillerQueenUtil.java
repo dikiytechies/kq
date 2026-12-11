@@ -46,7 +46,7 @@ public class KillerQueenUtil {
     public static boolean hasBombs(@NotNull StandPower power) {
         if (power.getUser() instanceof Player player) {
             return power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_KQ_BOMB.get()).findAny().isPresent() ||
-                    player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get()) != RipplesAddon.DEFAULT_UUID;
+                    !player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get()).equals(RipplesAddon.DEFAULT_UUID);
         }
         return false;
     }
