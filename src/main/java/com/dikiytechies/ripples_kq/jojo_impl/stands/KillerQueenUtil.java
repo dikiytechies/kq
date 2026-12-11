@@ -84,7 +84,8 @@ public class KillerQueenUtil {
     }
 
     public static void addSmokeAndKill(Entity entity) {
-        entity.kill();
+        entity.remove(Entity.RemovalReason.KILLED);
+
         KillerQueenUtil.addSmokeParticles(entity);
     }
 
