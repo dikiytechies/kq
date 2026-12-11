@@ -1,6 +1,7 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands;
 
 import com.dikiytechies.ripples_kq.RipplesAddon;
+import com.dikiytechies.ripples_kq.init.AddonDamageTypes;
 import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
@@ -9,12 +10,14 @@ import com.github.standobyte.jojo.customobjects.explosion.CustomExplosionPacket;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.phys.Vec3;
@@ -22,6 +25,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.List;
 import java.util.UUID;
 
 public class KillerQueenUtil {
@@ -32,13 +36,16 @@ public class KillerQueenUtil {
         if (power.getUser() instanceof ServerPlayer player) {
             UUID trackerId = player.getData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get());
             ItemTracking trackingSystem = ItemTracking.getItemTracking(player.level());
-            trackingSystem.values().forEach(tracker -> {
-                if ("kq_bomb".equals(tracker.context)) {
-                    Entity entity = tracker.getAtEntity(player.level());
-                    if (entity == null) return;
-                    explode(entity, power);
-                }
-            });
+
+            List<ItemTracker> trackers = List.copyOf(trackingSystem.values());
+            trackers.stream()
+                    .filter(tracker -> "kq_bomb".equals(tracker.context))
+                    .forEach(tracker -> {
+                        Entity entity = tracker.getAtEntity(player.level());
+                        if (entity == null) return;
+                        explode(entity, power);
+                    });
+
             trackingSystem.stopTracking(trackerId, (ServerLevel) player.level());
             player.setData(AddonDataAttachmentTypes.TRACKING_ITEM_BOMB.get(), RipplesAddon.DEFAULT_UUID);
         }
@@ -77,7 +84,7 @@ public class KillerQueenUtil {
     }
 
     public static void addSmokeAndKill(Entity entity) {
-        entity.remove(Entity.RemovalReason.KILLED);
+        entity.kill();
         KillerQueenUtil.addSmokeParticles(entity);
     }
 
@@ -87,9 +94,9 @@ public class KillerQueenUtil {
                 Vec3 pos = entity.position();
                 StandEntity stand = power.getSummonedStandEntity();
 
-                Entity source = entity;
-                if (entity instanceof ItemEntity) source = entity;
-                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), source, entity.level().damageSources().explosion(stand, entity), pos.x, pos.y, pos.z,
+                DamageSource source = new DamageSource(DamageUtil.type(entity.level(), AddonDamageTypes.STAND_EXPLOSION),
+                        entity, stand, pos);
+                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), entity, source, pos.x, pos.y, pos.z,
                         5.0f, false, Explosion.BlockInteraction.KEEP);
                 pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
                 PacketDistributor.sendToPlayersTrackingEntity(entity, new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null)); // the fuck knockback is not calculated if wa already have explosion in args
