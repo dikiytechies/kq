@@ -1,6 +1,7 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
 import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
 import com.github.standobyte.jojo.client.input.AbilityInputState;
 import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -105,6 +106,7 @@ public class PlantItemAbility extends StandEntityAbility {
             if (player.level() instanceof ServerLevel serverLevel) {
                 trackerUUID = Mth.createInsecureUUID();
                 bombTracker = trackingSystem.startTracking(stack, serverLevel, trackerUUID);
+                StandPower.getOptional(player).ifPresent(KillerQueenUtil::removeBombs);
             }
         }
         if (bombTracker == null) return;
