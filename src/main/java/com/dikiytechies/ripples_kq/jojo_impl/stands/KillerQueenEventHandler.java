@@ -30,14 +30,16 @@ public class KillerQueenEventHandler {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void addCooldownOnHit(LivingDamageEvent event) {
+    public static void addCooldownOnHit(LivingDamageEvent.Post event) {
         LivingEntity living = event.getEntity();
         if (!living.level().isClientSide()) {
             StandPower power = StandPower.get(living);
             if (power == null) return;
             power.getMoveset().abilities.forEach((id, ability) -> {
                 if (ability instanceof DetonateBombAbility)
-                    AbilityCooldownTracker.setCooldown(living, ability.abilityId, DetonateBombAbility.DETONATE_HIT_COOLDOWN.get());
+                    AbilityCooldownTracker.setCooldown(living, ability.abilityId,
+                            Math.max(AbilityCooldownTracker.get(living).getCooldownTimer(ability.abilityId),
+                                    DetonateBombAbility.DETONATE_HIT_COOLDOWN.get()));
             });
         }
     }

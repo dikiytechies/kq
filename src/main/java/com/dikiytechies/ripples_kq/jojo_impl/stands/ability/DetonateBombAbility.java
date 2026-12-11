@@ -32,7 +32,7 @@ public class DetonateBombAbility extends StandEntityAbility {
         super(abilityType, abilityId, DetonateBomb::new);
         usageGroup = AbilityUsageGroup.COMBAT;
 
-        DETONATE_HIT_COOLDOWN = new ConfigInt(40);
+        DETONATE_HIT_COOLDOWN = new ConfigInt(40).initNonNegative();
     }
 
     @Override
