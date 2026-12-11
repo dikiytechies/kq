@@ -14,6 +14,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.phys.Vec3;
@@ -75,13 +76,20 @@ public class KillerQueenUtil {
         }
     }
 
+    public static void addSmokeAndKill(Entity entity) {
+        entity.remove(Entity.RemovalReason.KILLED);
+        KillerQueenUtil.addSmokeParticles(entity);
+    }
+
     public static void explode(@NotNull Entity entity, @Nullable StandPower power) {
         if (power != null) {
             if (!entity.level().isClientSide()) {
                 Vec3 pos = entity.position();
                 StandEntity stand = power.getSummonedStandEntity();
 
-                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), null, entity.level().damageSources().explosion(stand, entity), pos.x, pos.y, pos.z,
+                Entity source = entity;
+                if (entity instanceof ItemEntity) source = entity;
+                DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), source, entity.level().damageSources().explosion(stand, entity), pos.x, pos.y, pos.z,
                         5.0f, false, Explosion.BlockInteraction.KEEP);
                 pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
                 PacketDistributor.sendToPlayersTrackingEntity(entity, new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null)); // the fuck knockback is not calculated if wa already have explosion in args

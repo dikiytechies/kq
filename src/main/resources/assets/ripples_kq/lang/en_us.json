@@ -2,5 +2,16 @@
   "stand.ripples_kq.killer_queen": "Killer Queen",
   "stand.ripples_kq.killer_queen.desc": "Killer Queen Desc",
 
-  "ripples_kq.config.title": "Killer Queen"
+  "ripples_kq.config.title": "Killer Queen",
+
+  "ripples_kq.config.detonate_bomb#DETONATE_HIT_COOLDOWN": "On hit ability cooldown",
+  "ripples_kq.config.detonate_bomb#DETONATE_HIT_COOLDOWN.tooltip": "Cooldown (in ticks) that would be added after user being hit.",
+  "ripples_kq.config.detonate_bomb#DESTROY_ITEMS": "Destroy items",
+  "ripples_kq.config.detonate_bomb#DESTROY_ITEMS.tooltip": "Rather explosion would destroy items.",
+
+  "ripples_kq.config.plant_item_bomb#DESTROY_BOMB_ITEM": "Destroy bomb item",
+  "ripples_kq.config.plant_item_bomb#DESTROY_BOMB_ITEM.tooltip": "Rather detonation would destroy explosion source item.",
+
+  "jojo_ripples.ability.detonate_bomb": "Detonate",
+  "jojo_ripples.ability.plant_item_bomb": "Plant Item Bomb"
 }

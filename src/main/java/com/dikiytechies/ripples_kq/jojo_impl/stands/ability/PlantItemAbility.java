@@ -3,6 +3,8 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
 import com.github.standobyte.jojo.client.input.AbilityInputState;
+import com.github.standobyte.jojo.config.core.types.ConfigBool;
+import com.github.standobyte.jojo.config.stand.AbilityConfigField;
 import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -29,9 +31,14 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class PlantItemAbility extends StandEntityAbility {
+    @AbilityConfigField
+    public static ConfigBool DESTROY_BOMB_ITEM;
+
     public PlantItemAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, PlantItem::new);
         usageGroup = AbilityUsageGroup.INVENTORY;
+
+        DESTROY_BOMB_ITEM = new ConfigBool(false);
     }
 
     @Override

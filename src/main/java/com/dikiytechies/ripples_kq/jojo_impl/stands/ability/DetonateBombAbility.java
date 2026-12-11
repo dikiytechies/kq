@@ -2,6 +2,7 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
 import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
+import com.github.standobyte.jojo.config.core.types.ConfigBool;
 import com.github.standobyte.jojo.config.core.types.ConfigInt;
 import com.github.standobyte.jojo.config.stand.AbilityConfigField;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
@@ -20,19 +21,27 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class DetonateBombAbility extends StandEntityAbility {
     @AbilityConfigField
     public static ConfigInt DETONATE_HIT_COOLDOWN;
+    @AbilityConfigField
+    public static ConfigBool DESTROY_ITEMS;
 
     public DetonateBombAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DetonateBomb::new);
         usageGroup = AbilityUsageGroup.COMBAT;
 
         DETONATE_HIT_COOLDOWN = new ConfigInt(40).initNonNegative();
+        DESTROY_ITEMS = new ConfigBool(false);
     }
 
     @Override
@@ -76,12 +85,28 @@ public class DetonateBombAbility extends StandEntityAbility {
 
         @Override
         protected void hurtEntity(Entity entity, float damage, Vec3 knockbackVec) {
+            if (entity instanceof ItemEntity item) {
+                if (canDestroyItem(item)) KillerQueenUtil.addSmokeAndKill(item);
+                return;
+            }
+
             super.hurtEntity(entity, damage, knockbackVec);
             if (entity instanceof LivingEntity livingEntity && !livingEntity.isAlive()) {
                 // todo mobs & player drops config
-                livingEntity.remove(Entity.RemovalReason.KILLED);
-                KillerQueenUtil.addSmokeParticles(entity);
+                KillerQueenUtil.addSmokeAndKill(livingEntity);
             }
+        }
+
+        private boolean canDestroyItem(@NotNull ItemEntity item) {
+            boolean isSource = item.equals(getDirectSourceEntity());
+            return (DESTROY_ITEMS.get() && !isSource) || (PlantItemAbility.DESTROY_BOMB_ITEM.get() && isSource);
+        }
+
+        @Override
+        protected List<Entity> getAffectedEntities(AABB area) {
+            List<Entity> list = super.getAffectedEntities(area);
+            list.add(getDirectSourceEntity());
+            return list;
         }
 
         @Override
