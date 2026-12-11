@@ -93,8 +93,8 @@ public class DetonateBombAbility extends StandEntityAbility {
         @Override
         protected void hurtEntity(Entity entity, float damage, Vec3 knockbackVec) {
             if (entity instanceof ItemEntity item) {
-                if (canDestroyItem(item)) item.kill();
-                KillerQueenUtil.addSmokeParticles(item);
+                if (canDestroyItem(item)) KillerQueenUtil.addSmokeAndKill(item);
+                if (item.equals(getDirectSourceEntity())) KillerQueenUtil.addSmokeParticles(item);
                 return;
             }
 
