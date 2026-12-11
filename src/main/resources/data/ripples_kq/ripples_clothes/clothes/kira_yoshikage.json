@@ -1,0 +1,30 @@
+{
+  "character": "ripples_kq:kira_yoshikage",
+  "story_part": "jojo_ripples:p4",
+  "pieces": {
+    "chest":{
+      "asset_id": "ripples_kq:kira_yoshikage",
+      "item_model": "ripples_kq:kira_yoshikage_chest",
+      "item_name": {
+        "translate": "item.clothes.ripples_kq.kira_yoshikage_chest"
+      },
+      "equip_sound": "item.armor.equip_generic"
+    },
+    "legs": {
+      "asset_id": "ripples_kq:kira_yoshikage",
+      "item_model": "ripples_kq:kira_yoshikage_legs",
+      "item_name": {
+        "translate": "item.clothes.ripples_kq.kira_yoshikage_legs"
+      },
+      "equip_sound": "item.armor.equip_generic"
+    },
+    "feet": {
+      "asset_id": "ripples_kq:kira_yoshikage",
+      "item_model": "ripples_kq:kira_yoshikage_feet",
+      "item_name": {
+        "translate": "item.clothes.ripples_kq.kira_yoshikage_feet"
+      },
+      "equip_sound": "item.armor.equip_generic"
+    }
+  }
+}
