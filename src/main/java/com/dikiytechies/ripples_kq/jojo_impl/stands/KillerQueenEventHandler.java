@@ -2,13 +2,17 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands;
 
 import com.dikiytechies.ripples_kq.RipplesAddon;
 import com.dikiytechies.ripples_kq.init.power.AddonStands;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class KillerQueenEventHandler {
@@ -22,6 +26,19 @@ public class KillerQueenEventHandler {
                 KillerQueenUtil.removeBombs(power);
                 power.userStandEffects.addEffect(new BombEffect().withTarget(event.getEntity()).withStand(power));
             }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void addCooldownOnHit(LivingDamageEvent event) {
+        LivingEntity living = event.getEntity();
+        if (!living.level().isClientSide()) {
+            StandPower power = StandPower.get(living);
+            if (power == null) return;
+            power.getMoveset().abilities.forEach((id, ability) -> {
+                if (ability instanceof DetonateBombAbility)
+                    AbilityCooldownTracker.setCooldown(living, ability.abilityId, DetonateBombAbility.DETONATE_HIT_COOLDOWN.get());
+            });
         }
     }
 }

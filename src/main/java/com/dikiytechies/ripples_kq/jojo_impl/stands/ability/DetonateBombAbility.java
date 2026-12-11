@@ -2,6 +2,8 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
 import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
+import com.github.standobyte.jojo.config.core.types.ConfigInt;
+import com.github.standobyte.jojo.config.stand.AbilityConfigField;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -23,9 +25,14 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class DetonateBombAbility extends StandEntityAbility {
+    @AbilityConfigField
+    public static ConfigInt DETONATE_HIT_COOLDOWN;
+
     public DetonateBombAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DetonateBomb::new);
         usageGroup = AbilityUsageGroup.COMBAT;
+
+        DETONATE_HIT_COOLDOWN = new ConfigInt(40);
     }
 
     @Override
