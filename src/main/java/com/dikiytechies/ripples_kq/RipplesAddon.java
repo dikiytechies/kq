@@ -1,9 +1,11 @@
 package com.dikiytechies.ripples_kq;
 
+import com.dikiytechies.ripples_kq.config.AddonConfig;
 import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandAbilities;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.init.power.AddonStands;
+import com.github.standobyte.jojo.config.ModConfigInterface;
 import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -32,8 +34,25 @@ public class RipplesAddon {
         AddonStandEffects.STAND_EFFECTS.register(modEventBus);
     }
 
+    public static ModConfigInterface<AddonConfig.Client, AddonConfig.ClientBroadcast, AddonConfig.Common> config;
+
     @SubscribeEvent
     private void registerConfig(RegisterRotpConfigEvent event) {
+        switch (event.environment) {
+            case CLIENT -> {
+                config = event.registerConfig(AddonConfig.ID,
+                        AddonConfig.Client::new,
+                        AddonConfig.ClientBroadcast::new,
+                        AddonConfig.Common::new);
+            }
+            case DEDICATED_SERVER -> {
+                config = event.registerConfig(AddonConfig.ID,
+                        null,
+                        AddonConfig.ClientBroadcast::new,
+                        AddonConfig.Common::new);
+            }
+        }
+
         AddonStands.addStandConfigs(event);
     }
 
