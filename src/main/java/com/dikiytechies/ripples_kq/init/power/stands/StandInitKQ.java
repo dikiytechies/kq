@@ -50,12 +50,13 @@ public class StandInitKQ {
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
                         .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
-                        .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
+                        .bind("detonate_bomb", InputMethod.HOLD, InputKey.RMB)
+                        .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
                         .bind("guard", InputMethod.CLICK, InputKey.MMB)
                         .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
-                        .addToHotbar("detonate_bomb", 0, InputMethod.CLICK)
+                        .addToHotbar("detonate_bomb", 0, InputMethod.CLICK) // not going to replace it. Having this here causes low latency
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.startingAbility("punch"))
