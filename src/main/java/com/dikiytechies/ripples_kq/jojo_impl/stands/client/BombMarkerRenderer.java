@@ -25,7 +25,7 @@ public class BombMarkerRenderer extends MarkerRenderer {
 
     @Override
     protected void renderIcon(PoseStack poseStack, MarkerInstance marker, float partialTick, StandSkin standSkin) {
-        ResourceLocation iconLoc = standSkin.getTexture(standSkin.skinId.withPath("textures/marker/rigged.png"));
+        ResourceLocation iconLoc = standSkin.getTexture(standSkin.skinId.withPath("textures/marker/charged.png"));
         this.icon = new GuiIcon(iconLoc, 16, 16);
         super.renderIcon(poseStack, marker, partialTick, standSkin);
     }
