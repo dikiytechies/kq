@@ -3,6 +3,8 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 import com.dikiytechies.ripples_kq.RipplesAddon;
 import com.dikiytechies.ripples_kq.init.AddonDamageTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
+import com.dikiytechies.ripples_kq.init.power.AddonStands;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.PowerClass;
@@ -17,6 +19,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectsTarget;
 import com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.network.FriendlyByteBuf;
@@ -101,6 +104,18 @@ public class ContactBombAbility extends StandEntityAbility {
                     if (effect.getUserPower().userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_CONTACT_BOMB_TOGGLE.get()).isPresent())
                         effect.explode(attacker, target);
                 });
+            }
+        }
+
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void plantBomb(EntityInvulnerabilityCheckEvent event) {
+            if (!event.isInvulnerable() && !TouchAbility.TOUCH_ONLY_BOMB_PLANT.get()) {
+                if (event.getSource().getEntity() instanceof StandEntity standEntity &&
+                        standEntity.getUserPower().getPowerType() == AddonStands.KILLER_QUEEN.get() &&
+                        !event.getSource().typeHolder().equals(DamageUtil.type(standEntity.level(), AddonDamageTypes.STAND_EXPLOSION))) {
+                    StandPower power = standEntity.getUserPower();
+                    power.userStandEffects.addEffect(BombEffect.createEffect(power).withTarget(event.getEntity()));
+                }
             }
         }
     }

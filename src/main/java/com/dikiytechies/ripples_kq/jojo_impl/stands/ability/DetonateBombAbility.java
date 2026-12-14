@@ -1,5 +1,6 @@
 package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 
+import com.dikiytechies.ripples_kq.RipplesAddon;
 import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
 import com.github.standobyte.jojo.config.RotpConfig;
@@ -12,6 +13,7 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
@@ -30,6 +32,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -169,6 +175,24 @@ public class DetonateBombAbility extends StandEntityAbility {
 
             for (Pair<ItemStack, BlockPos> pair : dropPositions) {
                 Block.popResource(level, pair.getRight(), pair.getLeft());
+            }
+        }
+    }
+
+    @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
+    public static class EventHandler {
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void addCooldownOnHit(LivingDamageEvent.Post event) {
+            LivingEntity living = event.getEntity();
+            if (!living.level().isClientSide()) {
+                StandPower power = StandPower.get(living);
+                if (power == null) return;
+                power.getMoveset().abilities.forEach((id, ability) -> {
+                    if (ability instanceof DetonateBombAbility)
+                        AbilityCooldownTracker.setCooldown(living, ability.abilityId,
+                                Math.max(AbilityCooldownTracker.getOrCreate(living).getCooldownTimer(ability.abilityId),
+                                        DetonateBombAbility.DETONATE_HIT_COOLDOWN.get()));
+                });
             }
         }
     }
