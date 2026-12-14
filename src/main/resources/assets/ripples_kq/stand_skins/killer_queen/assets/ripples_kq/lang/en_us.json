@@ -1,4 +1,9 @@
 {
   "stand_skin.name": "Killer Queen",
-  "stand_skin.desc": ""
+  "stand_skin.desc": "",
+
+  "jojo_ripples.ability.detonate_bomb": "Detonate",
+  "jojo_ripples.ability.plant_item_bomb": "Plant Item Bomb",
+  "jojo_ripples.ability.touch": "Touch",
+  "jojo_ripples.ability.contact_bomb": "Contact Bomb"
 }

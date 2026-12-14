@@ -19,10 +19,6 @@
   "ripples_kq.config.touch#TOUCH_ONLY_BOMB_PLANT": "Touch only bomb plant",
   "ripples_kq.config.touch#TOUCH_ONLY_BOMB_PLANT.tooltip": "Disables Killer Queen being able to plant bombs not only with touch.",
 
-  "jojo_ripples.ability.detonate_bomb": "Detonate",
-  "jojo_ripples.ability.plant_item_bomb": "Plant Item Bomb",
-  "jojo_ripples.ability.touch": "Touch",
-
   "character.ripples_kq.kira_yoshikage": "Kira Yoshikage",
   "character.ripples_kq.kira_yoshikage.short": "Kira",
   "item.clothes.ripples_kq.kira_yoshikage_chest": "Kira Yoshikage's Suit",
