@@ -4,6 +4,7 @@ import com.dikiytechies.ripples_kq.RipplesAddon;
 import com.dikiytechies.ripples_kq.init.AddonDamageTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.init.power.AddonStands;
+import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -21,15 +22,22 @@ import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectsTarg
 import com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -104,6 +112,25 @@ public class ContactBombAbility extends StandEntityAbility {
                     if (effect.getUserPower().userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_CONTACT_BOMB_TOGGLE.get()).isPresent())
                         effect.explode(attacker, target);
                 });
+            }
+        }
+
+        @SubscribeEvent(priority = EventPriority.LOW)
+        public static void detonateOnPlayerPickup(ItemEntityPickupEvent.Post event) {
+            Player player = event.getPlayer();
+            ItemEntity itemEntity = event.getItemEntity();
+            ItemStack itemStack = event.getOriginalStack();
+            ServerLevel level = (ServerLevel) player.level();
+
+            ItemTracker tracker = ItemTracking.getItemTracker(itemStack, level);
+            if (tracker != null && "kq_bomb".equals(tracker.context)) {
+                Player owner = tracker.getTrackingPlayer(level);
+                if (player.equals(owner)) return;
+                StandPower power = StandPower.get(owner);
+                if (power == null) return;
+                if (power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_CONTACT_BOMB_TOGGLE.get()).findAny().isEmpty()) return;
+                KillerQueenUtil.explode(itemEntity, power);
+                ItemTracking.getItemTracking(level).stopTracking(tracker.trackerId, level);
             }
         }
 
