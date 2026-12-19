@@ -17,7 +17,7 @@ public class AddonEntityDataSerializers {
     public static final Supplier<EntityDataSerializer<BombEffect.BombType>> BOMB_TYPE = SERIALIZERS.register("enum_bomb_type",
             () -> ModEntityDataSerializers.enumSerializer(BombEffect.BombType.class));
     public static final Supplier<EntityDataSerializer<BombEffect.BlockTarget>> BLOCK_TARGET = SERIALIZERS.register("block_target",
-            () -> new EntityDataSerializer<>() {
+            () -> new EntityDataSerializer<BombEffect.BlockTarget>() {
                 @Override
                 public StreamCodec<? super RegistryFriendlyByteBuf, BombEffect.BlockTarget> codec() {
                     return BombEffect.BlockTarget.STREAM_CODEC;
