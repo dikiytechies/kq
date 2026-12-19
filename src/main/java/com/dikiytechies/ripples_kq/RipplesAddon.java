@@ -1,6 +1,7 @@
 package com.dikiytechies.ripples_kq;
 
 import com.dikiytechies.ripples_kq.config.AddonConfig;
+import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.init.AddonEntityDataSerializers;
 import com.dikiytechies.ripples_kq.init.power.AddonStandAbilities;
@@ -29,6 +30,7 @@ public class RipplesAddon {
         modEventBus.register(this);
 
         // vanilla
+        AddonCustomExplosions.init();
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonEntityDataSerializers.SERIALIZERS.register(modEventBus);
         // stands

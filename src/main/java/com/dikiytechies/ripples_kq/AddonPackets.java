@@ -1,5 +1,7 @@
 package com.dikiytechies.ripples_kq;
 
+import com.dikiytechies.ripples_kq.network.toClient.StandSilentExplosionPacket;
+
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -11,6 +13,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class AddonPackets {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
+        
+        AddonPackets.registerPacket(registrar, PayloadRegistrar::playToClient, new StandSilentExplosionPacket.Handler(RipplesAddon.resLoc("stand_explosion")));;
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

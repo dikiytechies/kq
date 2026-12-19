@@ -6,6 +6,7 @@ import com.dikiytechies.ripples_kq.init.AddonDataAttachmentTypes;
 import com.dikiytechies.ripples_kq.init.power.AddonStandEffects;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.ability.DetonateBombAbility;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.effect.BombEffect;
+import com.dikiytechies.ripples_kq.network.toClient.StandSilentExplosionPacket;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosionPacket;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
@@ -14,8 +15,11 @@ import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -116,10 +120,22 @@ public class KillerQueenUtil {
                 DetonateBombAbility.BombExplosion explosion = new DetonateBombAbility.BombExplosion(entity.level(), directEntity, source, pos.x, pos.y, pos.z,
                         5.0f, false, Explosion.BlockInteraction.KEEP, damageDirectEntity);
                 pos = pos.add(0.0, entity.getBbHeight() / 2, 0.0);
-                PacketDistributor.sendToPlayersTrackingEntity(entity, new CustomExplosionPacket(explosion, pos.x, pos.y, pos.z, null)); // the fuck knockback is not calculated if wa already have explosion in args
+                
+                PacketDistributor.sendToPlayersTrackingEntity(entity, new StandSilentExplosionPacket(explosion, pos)); // the fuck knockback is not calculated if wa already have explosion in args
+                
+                // sending this to explosion witnesses only (canon moment)
+                if (power.getUser() instanceof ServerPlayer user)
+                	sendExplosionSound(user, entity.level(), pos);
+                if (entity instanceof ServerPlayer target)
+                	sendExplosionSound(target, entity.level(), pos);
+                
                 explosion.explode();
             }
         }
+    }
+    
+    private static void sendExplosionSound(ServerPlayer player, Level level, Vec3 pos) {
+    	player.connection.send(new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, pos.x, pos.y, pos.z, 1, 1, level.random.nextLong()));
     }
 
     public static void explode(@NotNull Entity entity, @Nullable StandPower power) {

@@ -3,6 +3,7 @@ package com.dikiytechies.ripples_kq.jojo_impl.stands.ability;
 import com.dikiytechies.ripples_kq.RipplesAddon;
 import com.dikiytechies.ripples_kq.init.AddonCustomExplosions;
 import com.dikiytechies.ripples_kq.jojo_impl.stands.KillerQueenUtil;
+import com.github.standobyte.jojo.client.ClientProxy;
 import com.github.standobyte.jojo.config.RotpConfig;
 import com.github.standobyte.jojo.config.core.types.ConfigBool;
 import com.github.standobyte.jojo.config.core.types.ConfigInt;
@@ -20,8 +21,16 @@ import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.util.functions_network.NetworkUtil;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -163,6 +172,22 @@ public class DetonateBombAbility extends StandEntityAbility {
                 }
             }
             super.explode();
+        }
+        
+        public void finalizeSilent() {
+			spawnParticles();
+
+    		if (blockInteraction != BlockInteraction.KEEP) {
+    			explodeBlocks();
+    		}
+
+    		if (fire) {
+    			spawnFire();
+    		}
+        }
+        
+        public void playSound() {
+        	this.playSound();
         }
 
         private void explodeSourceBlock(Level level) {

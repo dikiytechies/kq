@@ -11,4 +11,6 @@ public class AddonCustomExplosions {
     static {
         ModCustomExplosions.REGISTER.put(KQ_BOMB, DetonateBombAbility.BombExplosion::new);
     }
+    
+    public static void init() {}
 }
